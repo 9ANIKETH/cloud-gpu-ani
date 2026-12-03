@@ -1,0 +1,24 @@
+# Build context is the repository root for both control-plane images.
+# Keep it small and never let host-native artefacts leak into Linux images.
+
+**/node_modules
+**/.tmp
+frontend/.tmp
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+backend/.venv
+.venv
+
+# Runtime state: databases, uploads, results, logs.
+storage
+*.db
+*.db-shm
+*.db-wal
+
+# Local secrets and VCS metadata.
+.env
+.git
+.gitignore

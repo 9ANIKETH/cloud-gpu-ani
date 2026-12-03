@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloud-gpu-config
+  namespace: cloud-gpu
+  labels:
+    app.kubernetes.io/name: cloud-gpu
+data:
+  LGC_ENVIRONMENT: "development"
+  LGC_SEED_DEMO_ACCOUNTS: "true"
+  LGC_REDIS_URL: "redis://redis:6379/0"
+  LGC_DATABASE_URL: "sqlite:////storage/lucas.db"
+  LGC_STORAGE_DIR: "/storage"
+  LGC_UPLOADS_DIR: "/storage/uploads"
+  LGC_RESULTS_DIR: "/storage/results"
+  LGC_JOB_LOGS_DIR: "/storage/logs/jobs"
+  LGC_LOG_DIR: "/storage/logs"
+  # Host path (inside the node VM) that sibling job containers bind-mount.
+  LGC_HOST_STORAGE_DIR: "/var/lib/cloud-gpu/storage"
+  LGC_CORS_ORIGINS: "http://localhost:30080,http://127.0.0.1:30080"
+  LGC_ADMIN_EMAIL: "admin@lucasgpu.cloud"
+  LGC_ADMIN_NAME: "Cluster Administrator"
+  LGC_INITIAL_CREDITS: "100"
+  LGC_GPU_POLL_INTERVAL_SECONDS: "2"
+  LGC_ENABLE_SCHEDULER: "true"
+  LGC_ENABLE_SANDBOX_PROBE: "true"

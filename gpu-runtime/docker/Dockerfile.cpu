@@ -1,0 +1,15 @@
+# Isolated CPU-only Python runtime. Standard library only by design.
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+RUN groupadd -g 1000 sandbox \
+    && useradd -u 1000 -g 1000 -m -s /usr/sbin/nologin sandbox \
+    && mkdir -p /output /workspace \
+    && chown 1000:1000 /output
+
+USER 1000:1000
+WORKDIR /workspace
+ENTRYPOINT []
+CMD ["/bin/bash"]

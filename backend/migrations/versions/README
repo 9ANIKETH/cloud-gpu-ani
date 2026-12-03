@@ -1,0 +1,8 @@
+"""Migration tree for Lucas GPU Cloud.
+
+Use the helper scripts in ``infrastructure/scripts`` or run Alembic directly
+from the ``backend`` directory::
+
+    alembic upgrade head
+    alembic revision --autogenerate -m "describe change"
+"""

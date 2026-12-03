@@ -1,0 +1,21 @@
+# Isolated CUDA C++ compile-and-run runtime.
+FROM nvidia/cuda:12.4.1-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd -g 1000 sandbox \
+    && useradd -u 1000 -g 1000 -m -s /usr/sbin/nologin sandbox
+
+COPY cuda/run_cuda.sh /opt/lgc/run_cuda.sh
+RUN chmod 0555 /opt/lgc/run_cuda.sh \
+    && mkdir -p /output /workspace \
+    && chown 1000:1000 /output
+
+USER 1000:1000
+WORKDIR /workspace
+ENTRYPOINT []
+CMD ["/bin/bash"]

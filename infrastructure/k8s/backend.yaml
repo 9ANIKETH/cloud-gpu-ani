@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: cloud-gpu
+  labels:
+    app.kubernetes.io/name: cloud-gpu
+    app.kubernetes.io/component: backend
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: cloud-gpu-backend
+  template:
+    metadata:
+      labels:
+        app: cloud-gpu-backend
+        app.kubernetes.io/name: cloud-gpu
+        app.kubernetes.io/component: backend
+    spec:
+      # The control plane launches sibling job containers through the node's
+      # Docker socket. Keep this deployment on the node that owns the daemon.
+      initContainers:
+        - name: prepare-host-paths
+          image: cloud-gpu-backend:local
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - >-
+              mkdir -p /storage &&
+              chown -R 10001:10001 /storage &&
+              (chmod 666 /var/run/docker.sock || true)
+          securityContext:
+            runAsUser: 0
+          volumeMounts:
+            - name: storage
+              mountPath: /storage
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+      containers:
+        - name: backend
+          image: cloud-gpu-backend:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: cloud-gpu-config
+            - secretRef:
+                name: cloud-gpu-secrets
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: http
+            initialDelaySeconds: 45
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 4
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 1Gi
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - name: storage
+              mountPath: /storage
+            - name: docker-sock
+              mountPath: /var/run/docker.sock
+      volumes:
+        - name: storage
+          hostPath:
+            path: /var/lib/cloud-gpu/storage
+            type: DirectoryOrCreate
+        - name: docker-sock
+          hostPath:
+            path: /var/run/docker.sock
+            type: Socket
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: cloud-gpu
+  labels:
+    app.kubernetes.io/name: cloud-gpu
+    app.kubernetes.io/component: backend
+spec:
+  type: ClusterIP
+  selector:
+    app: cloud-gpu-backend
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http

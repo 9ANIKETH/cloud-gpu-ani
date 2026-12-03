@@ -1,0 +1,87 @@
+# Lucas GPU Cloud — single-host deployment.
+#
+# Services:
+#   redis     queue index (the database remains the source of truth)
+#   backend   FastAPI control plane; launches sibling containers via the
+#             mounted Docker socket
+#   frontend  nginx serving the dashboard and proxying /api and /ws
+#
+# The control plane is bound to loopback only. Put a real reverse proxy with
+# TLS in front of it before exposing it to anyone else, and read
+# docs/SECURITY.md first — mounting the Docker socket is a root-equivalent
+# grant.
+#
+# Usage:
+#   copy .env.example .env      # then edit every secret
+#   docker compose up -d --build
+#   docker compose logs -f backend
+
+name: lucas-gpu-cloud
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: lgc-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: lgc-backend
+    restart: unless-stopped
+    # Optional so `docker compose config` validates before you create .env.
+    # Copy .env.example to .env and edit every secret for a real deployment.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      LGC_REDIS_URL: redis://redis:6379/0
+      LGC_ENVIRONMENT: ${LGC_ENVIRONMENT:-production}
+      LGC_CORS_ORIGINS: ${LGC_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080}
+      # The Docker daemon resolves job bind-mounts on the HOST, so it needs the
+      # host path of the storage directory (see docs/INSTALL.md).
+      LGC_HOST_STORAGE_DIR: ${LGC_HOST_STORAGE_DIR:-}
+    # The control plane needs the GPU for NVML telemetry and VRAM admission.
+    # Without it the platform reports no GPU and every GPU job stays queued.
+    gpus: all
+    volumes:
+      # Required: the scheduler creates and supervises sibling containers.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # A bind mount, not a named volume: sibling job containers receive a host
+      # path, and a named volume's host path is opaque.
+      - ./storage:/storage
+    # Docker socket group on the host, e.g. `stat -c '%g' /var/run/docker.sock`.
+    group_add:
+      - "${DOCKER_GID:-999}"
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: lgc-frontend
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  redis-data:

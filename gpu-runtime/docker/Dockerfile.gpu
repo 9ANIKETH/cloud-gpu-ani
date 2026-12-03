@@ -1,0 +1,30 @@
+# Isolated GPU runtime: Python + PyTorch CUDA. No CUDA compiler.
+FROM nvidia/cuda:12.4.1-runtime-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends python3 python3-pip ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd -g 1000 sandbox \
+    && useradd -u 1000 -g 1000 -m -s /usr/sbin/nologin sandbox
+
+# CUDA-enabled PyTorch, kept in the image so client jobs cannot install packages.
+# NumPy is installed first because torch imports it (and most workloads do).
+RUN pip3 install --no-cache-dir --upgrade pip \
+    && pip3 install --no-cache-dir "numpy==1.26.4" \
+    && pip3 install --no-cache-dir torch==2.5.1 \
+       --index-url https://download.pytorch.org/whl/cu124
+
+COPY python/run_python.py /opt/lgc/run_python.py
+RUN chmod 0555 /opt/lgc/run_python.py \
+    && mkdir -p /output /workspace \
+    && chown 1000:1000 /output
+
+USER 1000:1000
+WORKDIR /workspace
+ENTRYPOINT []
+CMD ["/bin/bash"]

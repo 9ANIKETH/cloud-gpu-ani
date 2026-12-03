@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 190 1300 580" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="800" y1="235" x2="800" y2="685" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b4653"/>
+      <stop offset="0.28" stop-color="#232c37"/>
+      <stop offset="0.72" stop-color="#141a22"/>
+      <stop offset="1" stop-color="#0a0e14"/>
+    </linearGradient>
+    <linearGradient id="faceGrad" x1="800" y1="251" x2="800" y2="669" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b232d"/>
+      <stop offset="0.45" stop-color="#10161e"/>
+      <stop offset="1" stop-color="#070a0f"/>
+    </linearGradient>
+    <linearGradient id="edgeGrad" x1="190" y1="235" x2="1410" y2="685" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c7d2e0"/>
+      <stop offset="0.18" stop-color="#79879a"/>
+      <stop offset="0.5" stop-color="#4a5666"/>
+      <stop offset="0.82" stop-color="#8b99ab"/>
+      <stop offset="1" stop-color="#2f3946"/>
+    </linearGradient>
+    <linearGradient id="bezelGrad" x1="330" y1="265" x2="720" y2="655" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e3e9f1"/>
+      <stop offset="0.22" stop-color="#a7b3c3"/>
+      <stop offset="0.5" stop-color="#6b7889"/>
+      <stop offset="0.78" stop-color="#98a6b7"/>
+      <stop offset="1" stop-color="#39434f"/>
+    </linearGradient>
+    <linearGradient id="bezelGrad2" x1="880" y1="265" x2="1270" y2="655" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cfd8e3"/>
+      <stop offset="0.25" stop-color="#97a4b5"/>
+      <stop offset="0.52" stop-color="#5d6a7b"/>
+      <stop offset="0.8" stop-color="#8e9cae"/>
+      <stop offset="1" stop-color="#333d49"/>
+    </linearGradient>
+    <linearGradient id="bladeGrad" x1="0" y1="-44" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b4655"/>
+      <stop offset="0.45" stop-color="#222b37"/>
+      <stop offset="1" stop-color="#0d1218"/>
+    </linearGradient>
+    <radialGradient id="cavityGrad" cx="0.5" cy="0.42" r="0.62">
+      <stop stop-color="#141b24"/>
+      <stop offset="0.65" stop-color="#080c11"/>
+      <stop offset="1" stop-color="#030507"/>
+    </radialGradient>
+    <radialGradient id="hubGrad" cx="0.38" cy="0.32" r="0.75">
+      <stop stop-color="#7d8b9d"/>
+      <stop offset="0.45" stop-color="#394453"/>
+      <stop offset="1" stop-color="#0e131a"/>
+    </radialGradient>
+    <radialGradient id="screwGrad" cx="0.35" cy="0.3" r="0.8">
+      <stop stop-color="#c2ccd8"/>
+      <stop offset="0.55" stop-color="#59656f"/>
+      <stop offset="1" stop-color="#1c222a"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#f0d68d"/>
+      <stop offset="0.45" stop-color="#c9a24d"/>
+      <stop offset="1" stop-color="#8a6825"/>
+    </linearGradient>
+    <linearGradient id="sweepGrad" x1="200" y1="240" x2="900" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="castShadow" cx="0.5" cy="0.5" r="0.5">
+      <stop stop-color="#010204" stop-opacity="0.9"/>
+      <stop offset="0.55" stop-color="#010204" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#010204" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="microBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="11" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="mono"/>
+      <feComponentTransfer in="mono" result="faint">
+        <feFuncA type="linear" slope="0.5"/>
+      </feComponentTransfer>
+      <feComposite in="faint" in2="SourceGraphic" operator="in"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="190" y="235" width="1220" height="450" rx="30"/>
+    </clipPath>
+    <clipPath id="fanLeftClip">
+      <circle cx="525" cy="460" r="192"/>
+    </clipPath>
+    <clipPath id="fanRightClip">
+      <circle cx="1075" cy="460" r="192"/>
+    </clipPath>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="800" cy="742" rx="600" ry="46" fill="url(#castShadow)" filter="url(#softBlur)"/>
+
+  <!-- rear plate / thickness -->
+  <rect x="196" y="245" width="1214" height="452" rx="30" fill="#05080c"/>
+
+  <!-- main body -->
+  <rect x="190" y="235" width="1220" height="450" rx="30" fill="url(#bodyGrad)" stroke="url(#edgeGrad)" stroke-width="2"/>
+  <rect x="206" y="251" width="1188" height="418" rx="21" fill="url(#faceGrad)" stroke="#000000" stroke-opacity="0.55"/>
+
+  <!-- faceplate bevel highlight -->
+  <rect x="209" y="254" width="1182" height="412" rx="19" stroke="#66748a" stroke-opacity="0.28"/>
+
+  <!-- top edge metal rail -->
+  <rect x="236" y="241" width="1128" height="3.5" rx="1.75" fill="#aeb9c8" fill-opacity="0.55"/>
+  <rect x="236" y="245.5" width="1128" height="1.2" rx="0.6" fill="#05080c" fill-opacity="0.8"/>
+
+  <!-- long specular sweep -->
+  <g clip-path="url(#cardClip)">
+    <path d="M190 235 H760 L330 685 H190 Z" fill="url(#sweepGrad)"/>
+    <rect x="190" y="235" width="1220" height="450" fill="#ffffff" filter="url(#grain)" opacity="0.16"/>
+  </g>
+
+  <!-- brand, in the gap between the fans -->
+  <text x="800" y="300" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="7" fill="#93a2b5" fill-opacity="0.72">LUCAS</text>
+  <text x="800" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="8.5" font-weight="500" letter-spacing="5" fill="#6d7c8f" fill-opacity="0.65">G P U   C L O U D</text>
+
+  <!-- left fan -->
+  <g>
+    <circle cx="525" cy="460" r="196" fill="#05080c" fill-opacity="0.85"/>
+    <circle cx="525" cy="460" r="192" fill="url(#cavityGrad)"/>
+    <g clip-path="url(#fanLeftClip)">
+      <g transform="translate(525 460)">
+        <g fill="url(#bladeGrad)" stroke="#4d5a6b" stroke-opacity="0.35" stroke-width="1">
+          <g transform="rotate(0)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(32.7)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(65.4)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(98.1)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(130.8)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(163.5)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(196.2)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(228.9)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(261.6)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(294.3)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(327)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+        </g>
+        <circle cx="0" cy="0" r="118" fill="#05080c" fill-opacity="0.28" filter="url(#microBlur)"/>
+        <circle cx="0" cy="0" r="60" fill="url(#hubGrad)" stroke="#0a0e14" stroke-width="2"/>
+        <circle cx="0" cy="0" r="46" fill="none" stroke="#0a0e14" stroke-opacity="0.55"/>
+        <circle cx="0" cy="0" r="20" fill="#1a222c" stroke="#94a3b8" stroke-opacity="0.5"/>
+        <circle cx="0" cy="0" r="7" fill="#5d6b7d"/>
+        <path d="M-14 -6 L0 -20 L14 -6 L0 8 Z" fill="none" stroke="#c3cedb" stroke-opacity="0.45" stroke-width="1.2"/>
+      </g>
+    </g>
+    <!-- bezel -->
+    <circle cx="525" cy="460" r="193" stroke="url(#bezelGrad)" stroke-width="11" fill="none"/>
+    <circle cx="525" cy="460" r="187" stroke="#0b1016" stroke-width="2" fill="none"/>
+    <circle cx="525" cy="460" r="199" stroke="#05080c" stroke-opacity="0.9" stroke-width="2" fill="none"/>
+    <path d="M356 391 A192 192 0 0 1 505 269" stroke="#eef3f9" stroke-opacity="0.28" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- right fan -->
+  <g>
+    <circle cx="1075" cy="460" r="196" fill="#05080c" fill-opacity="0.85"/>
+    <circle cx="1075" cy="460" r="192" fill="url(#cavityGrad)"/>
+    <g clip-path="url(#fanRightClip)">
+      <g transform="translate(1075 460)">
+        <g fill="url(#bladeGrad)" stroke="#4d5a6b" stroke-opacity="0.35" stroke-width="1">
+          <g transform="rotate(16)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(48.7)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(81.4)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(114.1)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(146.8)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(179.5)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(212.2)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(244.9)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(277.6)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(310.3)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+          <g transform="rotate(343)"><path d="M60 -15 C118 -38 166 -31 187 -4 C165 24 116 32 64 13 Z"/></g>
+        </g>
+        <circle cx="0" cy="0" r="118" fill="#05080c" fill-opacity="0.28" filter="url(#microBlur)"/>
+        <circle cx="0" cy="0" r="60" fill="url(#hubGrad)" stroke="#0a0e14" stroke-width="2"/>
+        <circle cx="0" cy="0" r="46" fill="none" stroke="#0a0e14" stroke-opacity="0.55"/>
+        <circle cx="0" cy="0" r="20" fill="#1a222c" stroke="#94a3b8" stroke-opacity="0.5"/>
+        <circle cx="0" cy="0" r="7" fill="#5d6b7d"/>
+        <path d="M-14 -6 L0 -20 L14 -6 L0 8 Z" fill="none" stroke="#c3cedb" stroke-opacity="0.45" stroke-width="1.2"/>
+      </g>
+    </g>
+    <circle cx="1075" cy="460" r="193" stroke="url(#bezelGrad2)" stroke-width="11" fill="none"/>
+    <circle cx="1075" cy="460" r="187" stroke="#0b1016" stroke-width="2" fill="none"/>
+    <circle cx="1075" cy="460" r="199" stroke="#05080c" stroke-opacity="0.9" stroke-width="2" fill="none"/>
+    <path d="M906 391 A192 192 0 0 1 1055 269" stroke="#eef3f9" stroke-opacity="0.22" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- corner screws -->
+  <g>
+    <g transform="translate(240 285)">
+      <circle r="9" fill="url(#screwGrad)" stroke="#0a0e14" stroke-opacity="0.8"/>
+      <path d="M-4 0 H4 M0 -4 V4" stroke="#0a0e14" stroke-opacity="0.75" stroke-width="1.4"/>
+    </g>
+    <g transform="translate(1360 285)">
+      <circle r="9" fill="url(#screwGrad)" stroke="#0a0e14" stroke-opacity="0.8"/>
+      <path d="M-4 0 H4 M0 -4 V4" stroke="#0a0e14" stroke-opacity="0.75" stroke-width="1.4"/>
+    </g>
+    <g transform="translate(240 635)">
+      <circle r="9" fill="url(#screwGrad)" stroke="#0a0e14" stroke-opacity="0.8"/>
+      <path d="M-4 0 H4 M0 -4 V4" stroke="#0a0e14" stroke-opacity="0.75" stroke-width="1.4"/>
+    </g>
+    <g transform="translate(1360 635)">
+      <circle r="9" fill="url(#screwGrad)" stroke="#0a0e14" stroke-opacity="0.8"/>
+      <path d="M-4 0 H4 M0 -4 V4" stroke="#0a0e14" stroke-opacity="0.75" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <!-- top-right power connector -->
+  <g opacity="0.9">
+    <rect x="1178" y="238" width="148" height="26" rx="5" fill="#0a0f15" stroke="#5c6a7c" stroke-opacity="0.45"/>
+    <g stroke="#2c3540" stroke-width="1.4">
+      <path d="M1190 246 V256 M1202 246 V256 M1214 246 V256 M1226 246 V256 M1238 246 V256 M1250 246 V256 M1262 246 V256 M1274 246 V256 M1286 246 V256 M1298 246 V256 M1310 246 V256"/>
+    </g>
+  </g>
+
+  <!-- bottom PCIe connector -->
+  <g>
+    <rect x="548" y="685" width="404" height="20" rx="3" fill="url(#goldGrad)"/>
+    <rect x="548" y="685" width="404" height="4" rx="2" fill="#2b2312" fill-opacity="0.55"/>
+    <g stroke="#4a3a17" stroke-opacity="0.65" stroke-width="1.2">
+      <path d="M566 689 V701 M590 689 V701 M614 689 V701 M638 689 V701 M662 689 V701 M686 689 V701 M710 689 V701 M734 689 V701 M758 689 V701 M782 689 V701 M806 689 V701 M830 689 V701 M854 689 V701 M878 689 V701 M902 689 V701 M926 689 V701"/>
+    </g>
+  </g>
+
+  <!-- bottom edge lip -->
+  <path d="M206 662 H1394" stroke="#7a889b" stroke-opacity="0.25"/>
+  <path d="M206 664 H1394" stroke="#000000" stroke-opacity="0.6"/>
+</svg>
