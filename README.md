@@ -1,5 +1,20 @@
-# Cloud-Gpu
+# Cloud-GPU: a simple guide
 
+This guide is for people who want to run a project without needing to understand
+computer hardware or software setup.
+
+## What is Cloud-GPU?
+
+Cloud-GPU is a website where you can upload a small program, ask the computer to
+run it, and check how it is doing. A **job** simply means one run of your
+program. The administrator sets up the service and gives you an account.
+
+## Watch the quick tour
+
+![Cloud-GPU sign-in, dashboard, and job setup](docs/assets/cloud-gpu-demo.gif)
+
+The animation shows how to sign in, view the dashboard, and open the job setup
+page. It stops before submitting a job.
 > Internal service name: Lucas GPU Cloud.
 
 > New users: start with the [simple guide](README.md%281%29) and its [short demo](docs/assets/cloud-gpu-demo.gif).
